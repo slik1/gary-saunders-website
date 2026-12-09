@@ -276,12 +276,3 @@ app-project{
 
 
 }
-
-
-app-project[ng-reflect-screenshot-type='desktop']{
-    @media screen and (max-width: 850px) {
-        .project__image_mobile{
-            background-size: contain;
-        }
-    }
-}

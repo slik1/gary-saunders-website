@@ -1,104 +1,94 @@
-import { Component, ViewEncapsulation, AfterViewInit, ElementRef, ViewChild, OnInit } from '@angular/core';
-import { ThemePalette } from '@angular/material/core';
-import { MatIconRegistry } from "@angular/material/icon";
-import { DomSanitizer } from "@angular/platform-browser";
-import { BreakpointObserver, BreakpointState, Breakpoints } from '@angular/cdk/layout';
-import { Howl } from "howler";
+import { Component, ElementRef, inject, signal, viewChild, ViewEncapsulation } from '@angular/core';
+import { BreakpointObserver } from '@angular/cdk/layout';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule, MatIconRegistry } from '@angular/material/icon';
+import { MatListModule } from '@angular/material/list';
+import { MatSidenavModule } from '@angular/material/sidenav';
+import { MatSlideToggleModule } from '@angular/material/slide-toggle';
+import { MatToolbarModule } from '@angular/material/toolbar';
+import { DomSanitizer } from '@angular/platform-browser';
+import { Howl } from 'howler';
+import { AboutComponent } from './about/about.component';
+import { AnimateDirective } from './animate/animate.directive';
+import { ContactComponent } from './contact/contact.component';
+import { PraisesComponent } from './praises/praises.component';
+import { ProjectsComponent } from './projects/projects.component';
+import { WorkComponent } from './work/work.component';
+
+const SVG_ICONS = {
+  icon_github: 'assets/icon-github.svg',
+  icon_soundcloud: 'assets/icon-soundcloud.svg',
+  icon_linkedin: 'assets/icon-linkedin.svg',
+  icon_teams: 'assets/icon-teams.svg',
+  icon_app_store: 'assets/icon-app-store.svg',
+};
 
 @Component({
   selector: 'app-root',
+  imports: [
+    MatButtonModule,
+    MatIconModule,
+    MatListModule,
+    MatSidenavModule,
+    MatSlideToggleModule,
+    MatToolbarModule,
+    AnimateDirective,
+    AboutComponent,
+    WorkComponent,
+    ProjectsComponent,
+    PraisesComponent,
+    ContactComponent,
+  ],
   templateUrl: './app.component.html',
-  styleUrls: ['./app.component.scss'],
-  encapsulation: ViewEncapsulation.None
+  styleUrl: './app.component.scss',
+  encapsulation: ViewEncapsulation.None,
 })
+export class AppComponent {
+  protected readonly opened = signal(false);
+  protected readonly checked = signal(false);
+  protected readonly showSecret = signal(false);
+  protected readonly isMobile = inject(BreakpointObserver).isMatched('(max-width: 850px)');
+  protected readonly currentYear = new Date().getFullYear();
 
+  protected readonly hoverSound = new Howl({ src: ['assets/hover.wav'] });
+  protected readonly clickSound = new Howl({ src: ['assets/click.wav'] });
+  private readonly secretSound = new Howl({ src: ['assets/trumpet.wav'], volume: 0.3 });
 
-export class AppComponent implements OnInit {
-  title = 'my-site';
-  opened: boolean; 
-  showMonster = false;
-  color: ThemePalette = 'accent';
-  checked = false;
-  disabled = false;
-  isMobile:boolean = false;
-  currentYear = new Date().getFullYear();
-  secretCount = 0;
-  showSecret: boolean = false;
+  private readonly musicPlayer = viewChild.required<ElementRef<HTMLAudioElement>>('musicPlayer');
+  private secretCount = 0;
 
-  @ViewChild('musicPlayer') musicPlayer: ElementRef;
-
-
-  constructor(private matIconRegistry: MatIconRegistry, private domSanitizer: DomSanitizer, public breakpointObserver: BreakpointObserver){
-    this.matIconRegistry.addSvgIcon(
-      "icon_github",
-      this.domSanitizer.bypassSecurityTrustResourceUrl("./assets/icon-github.svg")
-    );
-    this.matIconRegistry.addSvgIcon(
-      "icon_soundcloud",
-      this.domSanitizer.bypassSecurityTrustResourceUrl("./assets/icon-soundcloud.svg")
-    );
-    this.matIconRegistry.addSvgIcon(
-      "icon_linkedin",
-      this.domSanitizer.bypassSecurityTrustResourceUrl("./assets/icon-linkedin.svg")
-    );
-    this.matIconRegistry.addSvgIcon(
-      "icon_teams",
-      this.domSanitizer.bypassSecurityTrustResourceUrl("./assets/icon-teams.svg")
-    );
-    this.matIconRegistry.addSvgIcon(
-      "icon_app_store",
-      this.domSanitizer.bypassSecurityTrustResourceUrl("./assets/icon-app-store.svg")
-    );
-  }
-
-    hoverSound = new Howl({
-      src: ['./assets/hover.wav']
-    });
-
-    clickSound = new Howl({
-      src: ['./assets/click.wav']
-    });
-    
-    secretSound = new Howl({
-      src: ['./assets/trumpet.wav'],
-      volume: 0.3
-    });
-
-  scrollToSection(id:string){
-
-    const el: HTMLElement|null = document.getElementById(id);
-
-    if (el) {
-      setTimeout(() =>
-        el.scrollIntoView({behavior: 'smooth', block: 'start', inline: 'nearest'}), 0);
+  constructor() {
+    const registry = inject(MatIconRegistry);
+    const sanitizer = inject(DomSanitizer);
+    // Only trusted, hard-coded local asset paths are passed here.
+    for (const [name, url] of Object.entries(SVG_ICONS)) {
+      registry.addSvgIcon(name, sanitizer.bypassSecurityTrustResourceUrl(url));
     }
   }
 
-  secretCode($event){
+  protected scrollToSection(id: string, event?: Event): void {
+    event?.preventDefault();
+    const el = document.getElementById(id);
+    if (el) {
+      setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start', inline: 'nearest' }));
+    }
+  }
+
+  protected secretCode(): void {
     this.secretCount += 1;
-    if(this.secretCount == 5){
-      this.showSecret = true;
+    if (this.secretCount === 5) {
+      this.showSecret.set(true);
       this.secretSound.play();
     }
   }
 
-  ngOnInit(): void {
-    if (this.breakpointObserver.isMatched('(max-width: 850px)')) {
-      this.isMobile = true;
-      console.log('MOBILE!!!!!');
+  protected toggleMusic(checked: boolean): void {
+    this.checked.set(checked);
+    const player = this.musicPlayer().nativeElement;
+    if (checked) {
+      void player.play();
+    } else {
+      player.pause();
     }
-
   }
-
-  ngAfterViewInit() {
-      console.log(this.musicPlayer.nativeElement);     
-
-  }
-
-  changed(){
-    console.log('changedddd................');
-    this.checked ?  this.musicPlayer.nativeElement.play() : this.musicPlayer.nativeElement.pause();
-  }
-
-
 }

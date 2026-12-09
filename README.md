@@ -1,27 +1,21 @@
 # Gary Saunders Website
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 10.0.6.
+Personal portfolio site built with [Angular](https://angular.dev) 22 and Angular Material.
 
 ## Development server
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The app will automatically reload if you change any of the source files.
-
-## Code scaffolding
-
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+Run `npm start` (or `ng serve`) and open `http://localhost:4200/`. The app reloads automatically when source files change.
 
 ## Build
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory. Use the `--prod` flag for a production build.
+Run `npm run build`. The production build is written to `dist/my-site/browser/` — deploy the contents of that folder.
 
 ## Running unit tests
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+Run `npm test` to execute the unit tests with [Vitest](https://vitest.dev).
 
-## Running end-to-end tests
+## Project notes
 
-Run `ng e2e` to execute the end-to-end tests via [Protractor](http://www.protractortest.org/).
-
-## Further help
-
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI README](https://github.com/angular/angular-cli/blob/master/README.md).
+- Section data lives in `src/app/jobsData.ts`, `src/app/projectsData.ts` and `src/app/praisesData.ts`.
+- Scroll-triggered entrance animations use the local `appAnimate` directive (`src/app/animate/animate.directive.ts`), e.g. `<section appAnimate="fadeIn" speed="fast" aos="0.2" once>`. `aos` is the fraction of the element that must be visible before it animates (a bare `aos` means 50%); without `once`, the animation replays each time the element scrolls back into view.
+- Static assets are served from `src/assets/`.

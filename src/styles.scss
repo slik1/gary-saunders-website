@@ -1,5 +1,6 @@
 /* You can add global styles to this file, and also import other style files */
-@import "./app/vars";
+@use "sass:color";
+@use "./app/vars";
 
 html,
 body {
@@ -61,9 +62,9 @@ a {
 
   &:hover {
     //color: darken(var(--color-light-green), 20);
-    color: lighten(#4f345a, 20) !important;
+    color: color.adjust(#4f345a, $lightness: 20%) !important;
     svg {
-      fill: lighten(#4f345a, 20) !important;
+      fill: color.adjust(#4f345a, $lightness: 20%) !important;
     }
   }
 }
@@ -228,5 +229,38 @@ section {
   position: absolute;
   top: 0;
   left: 0;
+}
+
+// Match the pre-MDC (Angular Material 10) chip metrics the site was designed with.
+.mat-mdc-chip-set.mdc-evolution-chip-set {
+  .mdc-evolution-chip-set__chips {
+    margin: -4px;
+  }
+
+  .mdc-evolution-chip.mat-mdc-chip {
+    --mat-chip-container-height: auto;
+    --mat-chip-label-text-weight: 500;
+    --mat-chip-label-text-tracking: normal;
+    --mat-chip-label-text-line-height: inherit;
+    min-height: 32px;
+    height: 32px;
+    box-sizing: border-box;
+    margin: 4px;
+    padding: 7px 12px;
+
+    .mdc-evolution-chip__cell,
+    .mdc-evolution-chip__action {
+      height: auto;
+    }
+
+    .mdc-evolution-chip__action--primary {
+      padding-left: 0;
+      padding-right: 0;
+    }
+
+    .mdc-evolution-chip__text-label {
+      white-space: normal;
+    }
+  }
 }
 

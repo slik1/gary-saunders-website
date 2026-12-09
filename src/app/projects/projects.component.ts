@@ -1,16 +1,14 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
+import { AnimateDirective } from '../animate/animate.directive';
 import { projectsData } from '../projectsData';
+import { ProjectComponent } from './project/project.component';
+
 @Component({
   selector: 'app-projects',
+  imports: [AnimateDirective, ProjectComponent],
   templateUrl: './projects.component.html',
-  styleUrls: ['./projects.component.scss']
+  styleUrl: './projects.component.scss',
 })
-export class ProjectsComponent implements OnInit {
-  public projects = projectsData;
-
-  constructor() { }
-
-  ngOnInit(): void {
-  }
-
+export class ProjectsComponent {
+  protected readonly projects = projectsData;
 }

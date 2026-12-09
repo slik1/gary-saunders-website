@@ -1,15 +1,14 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
+import { AnimateDirective } from '../animate/animate.directive';
 import { praisesData } from '../praisesData';
+import { PraiseComponent } from './praise/praise.component';
+
 @Component({
   selector: 'app-praises',
+  imports: [AnimateDirective, PraiseComponent],
   templateUrl: './praises.component.html',
-  styleUrls: ['./praises.component.scss']
+  styleUrl: './praises.component.scss',
 })
-export class PraisesComponent implements OnInit {
-  public praises = praisesData;
-  constructor() { }
-
-  ngOnInit(): void {
-  }
-
+export class PraisesComponent {
+  protected readonly praises = praisesData;
 }

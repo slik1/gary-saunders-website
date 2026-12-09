@@ -1,4 +1,11 @@
+@use "sass:color";
+
 app-root {
+  .mat-mdc-icon-button.mat-mdc-button-base {
+    --mat-icon-button-state-layer-size: 40px;
+    padding: 8px;
+  }
+
   .mat-drawer-container {
     height: 100%;
     background-color: var(--color-white);
@@ -35,7 +42,7 @@ app-root {
         &:hover {
           svg {
             #border-effect {
-              stroke: darken(#52ff12, 20) !important;
+              stroke: color.adjust(#52ff12, $lightness: -20%) !important;
             }
           }
         }
@@ -85,8 +92,11 @@ app-root {
     max-height: 100%;
   }
 
-  .mat-nav-list {
+  .mat-mdc-nav-list {
+    --mat-list-list-item-label-text-weight: 300;
+    --mat-list-list-item-label-text-tracking: normal;
     width: 100%;
+    padding-bottom: 0;
 
     svg {
       width: 32px;
@@ -94,7 +104,8 @@ app-root {
     }
   }
 
-  .mat-nav-list .mat-list-item {
+  .mat-mdc-nav-list .mat-mdc-list-item,
+  .mat-mdc-nav-list .mat-list-item {
     cursor: pointer;
     outline: none;
     display: flex;
@@ -107,6 +118,7 @@ app-root {
   }
 
   mat-sidenav {
+    --mat-sidenav-container-width: 300px;
     width: 300px;
     max-width: 70%;
     background-repeat: no-repeat;
@@ -119,7 +131,8 @@ app-root {
       align-items: center;
       justify-content: center;
 
-      .mat-list-item-content {
+      .mdc-list-item__content {
+        text-align: center;
         width: 100%;
         justify-content: space-around;
       }
@@ -307,9 +320,14 @@ app-root {
   }
 
   .monster-mode-toggle {
+    --mat-slide-toggle-label-text-color: var(--color-purple);
+    display: inline-block;
+    height: 24px;
+    line-height: 24px;
     font-size: 13px;
-    .mat-slide-toggle-content {
+    .mdc-label {
       display: flex;
+      padding-left: 8px;
     }
   }
 }
@@ -348,20 +366,23 @@ app-root {
   }
 }
 
-.mat-stroked-button {
+.mat-mdc-outlined-button {
   &.stroked-green {
-    border-color: var(--color-light-green);
-    font-weight: bold;
-    border-width: 2px;
+    --mat-button-outlined-outline-color: var(--color-light-green);
+    --mat-button-outlined-outline-width: 2px;
+    --mat-button-outlined-container-height: 38px;
+    --mat-button-outlined-container-shape: 4px;
+    --mat-button-outlined-label-text-weight: bold;
+    --mat-button-outlined-label-text-tracking: normal;
   }
   &.stroked-purple {
-    border-color: var(--color-purple);
+    --mat-button-outlined-outline-color: var(--color-purple);
+    --mat-button-outlined-label-text-weight: bold;
     background-color: rgba(79, 52, 90, 0.2);
-    font-weight: bold;
   }
 }
 
-mat-sidenav button.mat-icon-button {
+mat-sidenav button.mat-mdc-icon-button {
   position: absolute;
   right: 20px;
   top: 8px;

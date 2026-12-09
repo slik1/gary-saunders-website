@@ -1,27 +1,27 @@
-<div class="praise__content-container" [ngClass]="position" wmAnimate="fadeIn" speed="" aos=0.1>
-    <p class="praise__quote">{{content}}</p>
+<div class="praise__content-container" [class]="position()" appAnimate="fadeIn" speed="" aos="0.1">
+    <p class="praise__quote">{{content()}}</p>
     <div class="praise__type">
-        <ng-container *ngIf="type == 'email'">
-            <mat-icon>email</mat-icon>
-            <small>Email excerpt</small>
-        </ng-container>
-        <ng-container *ngIf="type == 'teams'">
-            <mat-icon svgIcon="icon_teams"></mat-icon>
-            <small>Teams message</small>
-        </ng-container>
-        <ng-container *ngIf="type == 'appStore'">
-            <mat-icon svgIcon="icon_app_store"></mat-icon>
-            <small>App Store Review</small>
-        </ng-container>
-        <ng-container *ngIf="type == 'recognition'">
-            <mat-icon>thumb_up</mat-icon>
-            <small>Colleague Recognition</small>
-        </ng-container>
-
-        
+        @switch (type()) {
+            @case ('email') {
+                <mat-icon>email</mat-icon>
+                <small>Email excerpt</small>
+            }
+            @case ('teams') {
+                <mat-icon svgIcon="icon_teams"></mat-icon>
+                <small>Teams message</small>
+            }
+            @case ('appStore') {
+                <mat-icon svgIcon="icon_app_store"></mat-icon>
+                <small>App Store Review</small>
+            }
+            @case ('recognition') {
+                <mat-icon>thumb_up</mat-icon>
+                <small>Colleague Recognition</small>
+            }
+        }
     </div>
 </div>
-<div class="praise__person-container" [ngClass]="position" wmAnimate="fadeIn" speed="fast" aos=0.1>
-    <h4 class="praise__person">{{person}}</h4>
-    <div class="praise__person-title">{{personTitle}}</div>
+<div class="praise__person-container" [class]="position()" appAnimate="fadeIn" speed="fast" aos="0.1">
+    <h4 class="praise__person">{{person()}}</h4>
+    <div class="praise__person-title">{{personTitle()}}</div>
 </div>

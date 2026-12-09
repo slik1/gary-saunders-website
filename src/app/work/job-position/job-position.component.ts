@@ -1,30 +1,19 @@
-import { Component, Input, OnInit } from '@angular/core';
-import { BreakpointObserver, BreakpointState, Breakpoints } from '@angular/cdk/layout';
-
-
+import { Component, inject, input } from '@angular/core';
+import { BreakpointObserver } from '@angular/cdk/layout';
+import { MatChipsModule } from '@angular/material/chips';
+import { AnimateDirective } from '../../animate/animate.directive';
 
 @Component({
   selector: 'app-job-position',
+  imports: [AnimateDirective, MatChipsModule],
   templateUrl: './job-position.component.html',
-  styleUrls: ['./job-position.component.scss']
+  styleUrl: './job-position.component.scss',
 })
-export class JobPositionComponent implements OnInit {
+export class JobPositionComponent {
+  readonly date = input.required<string>();
+  readonly company = input.required<string>();
+  readonly description = input.required<string>();
+  readonly title = input.required<string>();
 
-  @Input() date: string;
-  @Input() company: string;
-  @Input() description: string;
-  @Input() title: string;
-  
-  isMobile:boolean = false;
-
-
-  constructor(public breakpointObserver: BreakpointObserver) { }
-
-  ngOnInit(): void {
-    if (this.breakpointObserver.isMatched('(max-width: 480px)')) {
-      this.isMobile = true;
-      console.log('yup mobile');
-    }
-  }
-
+  protected readonly isMobile = inject(BreakpointObserver).isMatched('(max-width: 480px)');
 }

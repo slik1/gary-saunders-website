@@ -1,26 +1,22 @@
-import { Component, Input, OnInit, ViewEncapsulation } from '@angular/core';
+import { Component, input, ViewEncapsulation } from '@angular/core';
+import { MatChipsModule } from '@angular/material/chips';
+import { MatIconModule } from '@angular/material/icon';
+import { AnimateDirective } from '../../animate/animate.directive';
 
 @Component({
   selector: 'app-project',
+  imports: [AnimateDirective, MatChipsModule, MatIconModule],
   templateUrl: './project.component.html',
-  styleUrls: ['./project.component.scss'],
-  encapsulation: ViewEncapsulation.None
+  styleUrl: './project.component.scss',
+  encapsulation: ViewEncapsulation.None,
 })
-export class ProjectComponent implements OnInit {
-
-  @Input() type: string;
-  @Input() title: string;
-  @Input() description: string;
-  @Input() skills: Array<string>;
-  @Input() link: string;
-  @Input() image: any;
-  @Input() layout: string;
-  @Input() screenshotType: string;
-
-
-  constructor() { }
-
-  ngOnInit(): void {
-  }
-
+export class ProjectComponent {
+  readonly type = input.required<string>();
+  readonly title = input.required<string>();
+  readonly description = input.required<string>();
+  readonly skills = input.required<string[]>();
+  readonly link = input.required<string>();
+  readonly image = input.required<string>();
+  readonly layout = input.required<string>();
+  readonly screenshotType = input.required<string>();
 }

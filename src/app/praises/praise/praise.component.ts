@@ -1,22 +1,17 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, input } from '@angular/core';
+import { MatIconModule } from '@angular/material/icon';
+import { AnimateDirective } from '../../animate/animate.directive';
 
 @Component({
   selector: 'app-praise',
+  imports: [AnimateDirective, MatIconModule],
   templateUrl: './praise.component.html',
-  styleUrls: ['./praise.component.scss']
+  styleUrl: './praise.component.scss',
 })
-export class PraiseComponent implements OnInit {
-
-  @Input() title: string;
-  @Input() content: string;
-  @Input() type: string;
-  @Input() person: string;
-  @Input() personTitle: string;
-  @Input() position: string;
-
-  constructor() { }
-
-  ngOnInit(): void {
-  }
-
+export class PraiseComponent {
+  readonly content = input.required<string>();
+  readonly type = input.required<string>();
+  readonly person = input.required<string>();
+  readonly personTitle = input.required<string>();
+  readonly position = input.required<string>();
 }
