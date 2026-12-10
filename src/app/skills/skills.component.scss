@@ -1,0 +1,26 @@
+.skills__text{
+    position: sticky;
+    top: 100px;
+    align-self: start;
+    @media screen and (max-width: 850px){
+        position: static;
+        top: auto;
+    }
+}
+
+.skills__groups{
+    padding-top: var(--space-112);
+    @media screen and (max-width: 850px){
+        padding-top: 0;
+    }
+}
+
+.skills__group + .skills__group{
+    margin-top: var(--space-64);
+}
+
+.skills__group-title{
+    margin: 0 0 var(--space-24);
+    font-weight: bold;
+    line-height: var(--line-height-medium);
+}

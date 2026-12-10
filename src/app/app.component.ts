@@ -13,6 +13,8 @@ import { AnimateDirective } from './animate/animate.directive';
 import { ContactComponent } from './contact/contact.component';
 import { PraisesComponent } from './praises/praises.component';
 import { ProjectsComponent } from './projects/projects.component';
+import { RecognitionComponent } from './recognition/recognition.component';
+import { SkillsComponent } from './skills/skills.component';
 import { WorkComponent } from './work/work.component';
 
 const SVG_ICONS = {
@@ -35,8 +37,10 @@ const SVG_ICONS = {
     AnimateDirective,
     AboutComponent,
     WorkComponent,
+    SkillsComponent,
     ProjectsComponent,
     PraisesComponent,
+    RecognitionComponent,
     ContactComponent,
   ],
   templateUrl: './app.component.html',

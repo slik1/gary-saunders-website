@@ -1,0 +1,303 @@
+/*
+  Resume stylesheet – whole-pixel units (96px = 1in), US Letter.
+
+  Design tokens:
+    Font sizes:   12, 14, 16, 20, 24, 30, 36
+    Spacing:      2, 4, 8, 12, 14, 16, 20, 24, 30, 32, 40, 48, 64, 80, 96
+    Line heights: 1.1, 1.3, 1.5, 2
+  Page size, column widths and 1px rules are the only values outside the scales.
+*/
+
+@font-face { font-family: "Lato"; font-weight: 400; src: url("fonts/Lato-Regular.ttf") format("truetype"); }
+@font-face { font-family: "Lato"; font-weight: 700; src: url("fonts/Lato-Bold.ttf") format("truetype"); }
+@font-face { font-family: "Lato"; font-weight: 900; src: url("fonts/Lato-Black.ttf") format("truetype"); }
+
+@page { size: letter; margin: 0; }
+
+:root {
+  --page-w: 816px;   /* 8.5in */
+  --page-h: 1056px;  /* 11in */
+
+  --ink: #000;
+  --text: #414042;
+  --muted: #808285;
+  --rule: #808285;
+
+  --main-w: 440px;   /* work-experience column */
+  --gutter: 24px;    /* main column -> divider */
+  --side-pad: 24px;  /* divider -> sidebar text */
+  --date-w: 112px;   /* left edge -> job content (dates + timeline) */
+  --dot: 8px;
+  --dot-offset: 20px; /* dot's left edge, measured back from job content */
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+body {
+  font-family: "Lato", sans-serif;
+  color: var(--text);
+  background: #e6e6e6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+ul, ol { list-style: none; }
+
+/* ---------- Page ---------- */
+.page {
+  display: flex;
+  flex-direction: column;
+  width: var(--page-w);
+  height: var(--page-h);
+  margin: 32px auto;
+  padding: 40px 64px 48px;
+  background: #fff;
+  box-shadow: 0 2px 12px rgb(0 0 0 / 0.15);
+  overflow: hidden;
+}
+
+@media print {
+  body { background: none; }
+  .page { margin: 0; box-shadow: none; break-after: page; }
+  .page:last-child { break-after: auto; }
+}
+
+.page-header,
+.page-body {
+  display: grid;
+  grid-template-columns: calc(var(--main-w) + var(--gutter)) 1fr;
+}
+
+/* ---------- Header ---------- */
+.name {
+  font-size: 36px;
+  line-height: 1.1;
+  font-weight: 900;
+  color: var(--ink);
+  text-transform: uppercase;
+}
+
+.role {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.3;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 4px;
+}
+
+.contact {
+  margin-top: 2px;
+  padding-left: calc(var(--side-pad) + 2px);
+  font-size: 12px;
+  line-height: 2;
+}
+
+.contact li { position: relative; }
+
+/* icon and vertical bar, vertically centred on each line */
+.contact li::before,
+.contact svg {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.contact li::before {
+  content: "";
+  left: -12px;
+  width: 1px;
+  height: 12px;
+  background: var(--text);
+}
+
+.contact svg {
+  left: -32px;
+  width: 12px;
+  height: 12px;
+  fill: var(--text);
+}
+
+.contact .underline {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+/* ---------- Body ---------- */
+.page-body {
+  flex: 1;
+  min-height: 0;
+  grid-template-rows: minmax(0, 1fr);
+  margin: 40px 0 32px;
+}
+
+.section-title {
+  font-size: 16px;
+  line-height: 1.3;
+  font-weight: 700;
+  color: var(--ink);
+  text-transform: uppercase;
+  padding: 0 0 4px 2px;
+  border-bottom: 1px solid var(--rule);
+}
+
+/* Main column + timeline */
+.col-main {
+  width: var(--main-w);
+  display: flex;
+  flex-direction: column;
+}
+
+.timeline {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin-top: 16px;
+  padding-left: var(--date-w);
+}
+
+/* vertical rail, centred under the dots */
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--date-w) - var(--dot-offset) + var(--dot) / 2);
+  top: -8px;
+  bottom: 0;
+  width: 1px;
+  transform: translateX(-50%);
+  background: var(--rule);
+}
+
+.job { position: relative; }
+.job + .job { margin-top: 32px; }
+
+/* remainder of a job that split across pages: no dot, no dates */
+.job--continued::before { display: none; }
+.job--continued .bullets { margin-top: 0; }
+
+.job-dates {
+  position: absolute;
+  left: calc(2px - var(--date-w));
+  top: 0;
+  font-size: 14px;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.job::before {
+  content: "";
+  position: absolute;
+  left: calc(-1 * var(--dot-offset));
+  top: 4px;
+  width: var(--dot);
+  height: var(--dot);
+  border-radius: 50%;
+  background: var(--text);
+}
+
+.job-title {
+  font-size: 14px;
+  line-height: 1.3;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.job-company {
+  font-size: 14px;
+  line-height: 1.3;
+}
+
+.job-summary,
+.bullets li {
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.job-summary { margin-top: 14px; }
+
+.bullets { margin-top: 16px; }
+.bullets li + li { margin-top: 16px; }
+
+.bullets li {
+  position: relative;
+  padding-left: 14px;
+}
+
+.bullets li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--text);
+}
+
+/* Sidebar */
+.col-side {
+  position: relative;
+  padding-left: var(--side-pad);
+}
+
+/* column divider */
+.col-side:empty::before { display: none; }
+
+.col-side::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 4px;
+  bottom: 4px;
+  width: 1px;
+  background: var(--rule);
+}
+
+.side-section + .side-section { margin-top: 48px; }
+
+/* body text sits 2px inside the heading rules, as in the original */
+.side-section > :not(.section-title) { margin-left: 2px; }
+
+.about {
+  margin-top: 16px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.side-list {
+  margin-top: 12px;
+  font-size: 12px;
+  line-height: 2;
+}
+
+.side-item { margin-top: 24px; }
+.section-title + .side-item { margin-top: 16px; }
+
+.side-item h3 {
+  font-size: 14px;
+  line-height: 1.3;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.side-item p {
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* ---------- Footer ---------- */
+.page-footer {
+  display: grid;
+  /* GitHub sits midway; LinkedIn lines up with the sidebar text */
+  grid-template-columns: repeat(2, calc((var(--main-w) + var(--gutter) + var(--side-pad)) / 2)) 1fr;
+  padding: 12px 0 0 2px;
+  border-top: 1px solid var(--rule);
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+.page-footer a { color: var(--ink); }

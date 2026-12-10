@@ -9,13 +9,13 @@
         <div class="job__dot"></div>
     </div>
     <div class="job__company-and-description" appAnimate="fadeInLeft" speed="fast" aos="0.1">
-        <h3 class="job__company">{{company()}}</h3>
+        <h3 class="job__heading">{{heading()}}</h3>
+        @if (subheading()) {
+            <div class="job__subheading">{{subheading()}}</div>
+        }
         <div class="job__description">
             <p>{{description()}}</p>
         </div>
-        <mat-chip-set aria-label="Job title">
-            <mat-chip class="job__title" color="primary" highlighted>{{title()}}</mat-chip>
-        </mat-chip-set>
     </div>
 
 </div>

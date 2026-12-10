@@ -1,0 +1,16 @@
+<div class="inner">
+    <div class="recognition__text" appAnimate="fadeIn" speed="fast" aos>
+        <h2 class="section-heading">Recognition</h2>
+        <p>A few proud moments along the way, from innovation awards to hearing my own music on national TV.</p>
+    </div>
+
+    <div class="recognition__awards">
+        @for (award of awards; track award.award) {
+            <app-job-position
+                [date]="award.date"
+                [heading]="award.award"
+                [description]="award.description">
+            </app-job-position>
+        }
+    </div>
+</div>

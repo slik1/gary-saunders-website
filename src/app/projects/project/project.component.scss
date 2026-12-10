@@ -4,21 +4,21 @@ app-project{
 
     background-color: #f7f7f7;
     display: block;
-    border-radius: 10px;
-    padding: 6rem;
-    margin-bottom: 4rem;
+    border-radius: var(--border-radius-large);
+    padding: var(--space-96);
+    margin-bottom: var(--space-64);
     @media screen and (max-width: 1000px) {
-        padding: 4rem 5rem 4rem 4rem;
+        padding: var(--space-64) var(--space-80) var(--space-64) var(--space-64);
     }
     @media screen and (max-width: 850px) {
-        padding: 2rem;
-        margin-bottom: 2rem;
+        padding: var(--space-32);
+        margin-bottom: var(--space-32);
     }
     @media screen and (max-width: 420px) {
-        padding: 1.5rem;
+        padding: var(--space-24);
         border: none;
-        margin-left: -10px;
-        margin-right: -10px;
+        margin-left: calc(var(--space-12) * -1);
+        margin-right: calc(var(--space-12) * -1);
     }
 
 
@@ -26,7 +26,7 @@ app-project{
     .project{
         display: grid;
         grid-template-columns: auto minmax(auto, 536px);
-        gap: 4rem;
+        gap: var(--space-64);
         align-items: center;
         max-width: 840px;
         margin-left: auto;
@@ -99,26 +99,26 @@ app-project{
     
             .project__type{
                 color: var(--color-purple);
-                font-size: var(--font-size-md);
+                font-size: var(--font-size-16);
                 @media screen and (max-width: 550px) {
-                    line-height: 1.3;
+                    line-height: var(--line-height-medium);
                 }
             }
     
             .project__title {
                 
                 font-weight: bold;
-                line-height: 1.3;
-                margin-top: 10px;
+                line-height: var(--line-height-medium);
+                margin-top: var(--space-12);
                 @media screen and (max-width: 550px) {
-                    line-height: 1.1;
+                    line-height: var(--line-height-small);
                 }
             }
     
             .project__skills {
-                margin-bottom: 3rem;
+                margin-bottom: var(--space-48);
                 display: block;
-                margin-top: 3rem;
+                margin-top: var(--space-48);
             }
     
             .project__link{
@@ -126,12 +126,12 @@ app-project{
                 display: flex;
                 align-items: center;
                 font-weight: 400;
-                font-size: 1rem;
+                font-size: var(--font-size-16);
                 span{
                     text-decoration: underline;
                 }
                 .mat-icon{
-                    margin-left: 8px;
+                    margin-left: var(--space-8);
                 }
             }
     
@@ -197,7 +197,7 @@ app-project{
                 top: -30px;
                 width: 100%;
                 height: 100%;
-                border-radius: 6px;
+                border-radius: var(--border-radius-medium);
                 right: -30px;
                 z-index: -1;
             }
@@ -212,7 +212,7 @@ app-project{
                 top: -30px;
                 width: 100%;
                 height: 100%;
-                border-radius: 6px;
+                border-radius: var(--border-radius-medium);
                 left: -30px;
                 z-index: -1;
             }
@@ -227,7 +227,7 @@ app-project{
                 top: -30px;
                 width: 100%;
                 height: 100%;
-                border-radius: 6px;
+                border-radius: var(--border-radius-medium);
                 right: -30px;
                 z-index: -1;
             }
@@ -238,7 +238,7 @@ app-project{
             width: 100%;
             height: 50vw;
             overflow: hidden;
-            border-radius: 10px;
+            border-radius: var(--border-radius-large);
             background-repeat: no-repeat;
             background-size: auto 100%;
             background-position: center;

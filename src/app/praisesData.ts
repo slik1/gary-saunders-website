@@ -12,7 +12,7 @@ export const praisesData = [
         'content':'"Gotta say, it’s pretty exciting to download your changes and see how much better the app looks. Cool!"',
         'type':'email',
         'person': 'Colin',
-        'personTitle': 'Principle Software Engineer',
+        'personTitle': 'Principal Software Engineer',
         'position': 'right'
     },
     {

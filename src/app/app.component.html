@@ -10,7 +10,7 @@
       <a mat-list-item href="#" (click)="scrollToSection('praises-anchor', $event); sidenav.toggle()">Praises</a>
       <a mat-list-item href="#" (click)="scrollToSection('contact-anchor', $event); sidenav.toggle()">Contact</a>
       <div class="mat-list-item">
-        <a target="_blank" rel="noopener noreferrer" href="https://www.garysaunders.com/pdf/gary-saunders-resume.pdf" mat-stroked-button
+        <a target="_blank" rel="noopener noreferrer" href="pdf/gary-saunders-resume-web.pdf" mat-stroked-button
           class="stroked-green" color="accent">DOWNLOAD RESUME</a>
       </div>
     </mat-nav-list>
@@ -46,7 +46,7 @@
           <a href="#" (mouseenter)="hoverSound.play()" (click)="scrollToSection('praises-anchor', $event)">Praises</a>
           <a href="#" (mouseenter)="hoverSound.play()" (click)="scrollToSection('contact-anchor', $event)">Contact</a>
           <a (mouseenter)="hoverSound.play()" (click)="clickSound.play()" target="_blank" rel="noopener noreferrer"
-            href="https://www.garysaunders.com/pdf/gary-saunders-resume.pdf" mat-stroked-button
+            href="pdf/gary-saunders-resume-web.pdf" mat-stroked-button
             class="stroked-green" color="accent">DOWNLOAD RESUME</a>
         </div>
 
@@ -81,7 +81,7 @@
           <h1>
             Gary <br>Saunders
           </h1>
-          <span>I'm a UX/UI Engineer designing and building intuitive software experiences...also I couldn't live
+          <span>I'm a Principal UX/UI Engineer designing and building intuitive software experiences...also I couldn't live
             without music.</span>
         </div>
 
@@ -105,6 +105,12 @@
 
 
 
+        <section id="skills">
+          <div id="skills-anchor" class="scroll-to-anchor"></div>
+          <app-skills></app-skills>
+        </section>
+
+
         <section id="projects">
           <div id="projects-anchor" class="scroll-to-anchor"></div>
           <app-projects></app-projects>
@@ -114,6 +120,12 @@
         <section id="praises">
           <div id="praises-anchor" class="scroll-to-anchor"></div>
           <app-praises></app-praises>
+        </section>
+
+
+        <section id="recognition">
+          <div id="recognition-anchor" class="scroll-to-anchor"></div>
+          <app-recognition></app-recognition>
         </section>
 
 

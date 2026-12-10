@@ -8,9 +8,9 @@
         @for (job of jobs; track job.date) {
             <app-job-position
                 [date]="job.date"
-                [company]="job.company"
+                [heading]="job.title"
+                [subheading]="job.company"
                 [description]="job.description"
-                [title]="job.title"
                 >
             </app-job-position>
         }

@@ -10,7 +10,7 @@
 }
 
 .praises__praise{
-    padding-top: 7rem;
+    padding-top: var(--space-112);
     @media screen and (max-width: 850px){
         padding-top: 0;
     }

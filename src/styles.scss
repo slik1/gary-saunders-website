@@ -10,7 +10,7 @@ body {
 
 body {
   margin: 0;
-  font-family: "Poppins", sans-serif;
+  font-family: var(--font-family-primary);
   color: #3b3b3b;
   font-weight: 300;
   line-height: 1.65;
@@ -18,41 +18,41 @@ body {
 
 h1 {
   margin-top: 0;
-  font-size: 3.052rem; //48.83px
+  font-size: var(--font-size-48);
 }
 
 h2 {
-  font-size: 2.441rem; //39.06px
+  font-size: var(--font-size-36);
 }
 
 h3 {
-  font-size: 1.953rem; //31.25px
+  font-size: var(--font-size-32);
   @media screen and (max-width: 600px) {
-    font-size: 1.6rem;
+    font-size: var(--font-size-24);
   }
 }
 
 h4 {
-  font-size: 1.563rem; //25px
+  font-size: var(--font-size-24);
   @media screen and (max-width: 600px) {
-    font-size: 1.2rem;
+    font-size: var(--font-size-20);
   }
 }
 
 h5 {
-  font-size: 1.25rem; //20px
+  font-size: var(--font-size-20);
 }
 
 small,
 .text_small {
-  font-size: 0.8rem; //12.8px
+  font-size: var(--font-size-14);
 }
 
 p {
-  margin-bottom: 1rem;
-  font-size: var(--font-size-lg); //20px
+  margin-bottom: var(--space-16);
+  font-size: var(--font-size-20);
   @media screen and (max-width: 850px) {
-    font-size: var(--font-size-md); //16px
+    font-size: var(--font-size-16);
   }
 }
 
@@ -70,13 +70,14 @@ a {
 }
 
 .section-heading {
-  line-height: 1.3;
+  line-height: var(--line-height-medium);
   font-weight: bold;
   position: relative;
   display: inline-block;
   z-index: 2;
   margin-bottom: 0;
   @media screen and (max-width: 480px){
+    font-size: var(--font-size-32);
     line-height: 1;
   }
   &:before {
@@ -87,7 +88,7 @@ a {
     top: -29px;
     width: 100%;
     height: 100%;
-    border-radius: 6px;
+    border-radius: var(--border-radius-medium);
     left: -20px;
     z-index: -1;
     @media screen and (max-width: 480px) {
@@ -98,7 +99,7 @@ a {
       top: -20px;
       width: 96%;
       height: 78%;
-      border-radius: 6px;
+      border-radius: var(--border-radius-medium);
       left: -14px;
       z-index: -1;
     }
@@ -119,7 +120,7 @@ a {
       top: -30px;
       width: 100%;
       height: 100%;
-      border-radius: 6px;
+      border-radius: var(--border-radius-medium);
       right: -30px;
       z-index: -1;
     }
@@ -134,7 +135,7 @@ a {
       top: -30px;
       width: 100%;
       height: 100%;
-      border-radius: 6px;
+      border-radius: var(--border-radius-medium);
       left: -30px;
       z-index: -1;
     }
@@ -144,8 +145,8 @@ a {
 .main-container .main-inner {
   max-width: 1088px;
   margin: 0 auto;
-  padding-left: 60px;
-  padding-right: 60px;
+  padding-left: var(--space-64);
+  padding-right: var(--space-64);
 
   background: url("../src/assets/props.svg");
   background-repeat: no-repeat;
@@ -157,44 +158,44 @@ a {
   }
 
   @media screen and (max-width: 480px) {
-    padding-left: 30px;
-    padding-right: 30px;
+    padding-left: var(--space-32);
+    padding-right: var(--space-32);
   }
 }
 
 section {
-  margin-bottom: 26rem;
+  margin-bottom: var(--space-416);
   &:last-of-type {
-    margin-bottom: 7rem;
+    margin-bottom: var(--space-112);
   }
   @media screen and (max-width: 850px) {
-    margin-bottom: 20rem;
+    margin-bottom: var(--space-320);
     &:last-of-type {
-      margin-bottom: 6rem;
+      margin-bottom: var(--space-96);
     }
   }
   @media screen and (max-width: 480px) {
-    margin-bottom: 10rem;
+    margin-bottom: var(--space-160);
     &:last-of-type {
-      margin-bottom: 4rem;
+      margin-bottom: var(--space-64);
     }
   }
   .inner {
     display: grid;
     grid-template-columns: auto auto;
-    column-gap: 4rem;
+    column-gap: var(--space-64);
     @media screen and (max-width: 850px) {
       grid-template-columns: 100%;
-      row-gap: 4rem;
+      row-gap: var(--space-64);
     }
     @media screen and (max-width: 480px) {
-      row-gap: 3rem;
+      row-gap: var(--space-48);
     }
   }
 }
 
 .props {
-  font-size: var(--font-size-small);
+  font-size: var(--font-size-14);
   height: 220px;
   display: flex;
   align-items: flex-end;
@@ -207,7 +208,7 @@ section {
   }
   @media screen and (max-width: 1100px) {
     justify-content: flex-start;
-    padding-right: 150px;
+    padding-right: var(--space-160);
   }
   @media screen and (max-width: 1100px) {
     &:hover{
@@ -234,7 +235,7 @@ section {
 // Match the pre-MDC (Angular Material 10) chip metrics the site was designed with.
 .mat-mdc-chip-set.mdc-evolution-chip-set {
   .mdc-evolution-chip-set__chips {
-    margin: -4px;
+    margin: calc(var(--space-4) * -1);
   }
 
   .mdc-evolution-chip.mat-mdc-chip {
@@ -245,8 +246,8 @@ section {
     min-height: 32px;
     height: 32px;
     box-sizing: border-box;
-    margin: 4px;
-    padding: 7px 12px;
+    margin: var(--space-4);
+    padding: var(--space-8) var(--space-12);
 
     .mdc-evolution-chip__cell,
     .mdc-evolution-chip__action {

@@ -4,8 +4,8 @@
 }
 
 .projects__all{
-    margin-top: 3rem;
+    margin-top: var(--space-48);
     @media screen and (max-width: 480px){
-        margin-top: 2rem;
+        margin-top: var(--space-32);
     }
 }

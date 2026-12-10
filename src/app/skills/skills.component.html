@@ -1,0 +1,19 @@
+<div class="inner">
+    <div class="skills__text" appAnimate="fadeIn" speed="fast" aos>
+        <h2 class="section-heading">Skills &amp; Expertise</h2>
+        <p>From early concepts to production-ready code, these are the practices and tools I bring to every project.</p>
+    </div>
+
+    <div class="skills__groups">
+        @for (group of groups; track group.group) {
+            <div class="skills__group" appAnimate="fadeInLeft" speed="fast" aos="0.1">
+                <h3 class="skills__group-title">{{group.group}}</h3>
+                <mat-chip-set [attr.aria-label]="group.group">
+                    @for (skill of group.skills; track skill) {
+                        <mat-chip color="primary" highlighted>{{skill}}</mat-chip>
+                    }
+                </mat-chip-set>
+            </div>
+        }
+    </div>
+</div>

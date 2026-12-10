@@ -29,6 +29,11 @@
                 "glob": "**/*",
                 "input": "src/assets",
                 "output": "assets"
+              },
+              {
+                "glob": "gary-saunders-resume-web.pdf",
+                "input": "resume",
+                "output": "pdf"
               }
             ],
             "styles": [
